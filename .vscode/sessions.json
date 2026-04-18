@@ -18,14 +18,14 @@
         "autoExecuteCommands": true,
         "icon": "server",
         "color": "terminal.ansiGreen",
-        "commands": ["cd service"]
+        "commands": ["cd service && cargo run"]
       },
       {
         "name": "web",
         "autoExecuteCommands": true,
         "icon": "code",
         "color": "terminal.ansiYellow",
-        "commands": []
+        "commands": ["cd web && npm run start"]
       }
     ]
   }
