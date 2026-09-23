@@ -1,0 +1,327 @@
+<div class="portfolio-container">
+  <header class="hero">
+    <div class="hero__layout">
+      <div class="hero__content">
+        <div class="hero__badge">Full-Stack & Systems Engineer</div>
+        <h1>Harris A. Foster</h1>
+        <p class="hero__tagline">
+          Specializing in high-performance web applications, AI, embedded web interfaces, and
+          backend systems across <span class="hero__tagline__highlight">Rust</span>,
+          <span class="hero__tagline__highlight">Angular</span>,
+          <span class="hero__tagline__highlight">C# / .NET</span>, and
+          <span class="hero__tagline__highlight">Python</span>.
+        </p>
+
+        <div class="hero__actions">
+          <a
+            href="https://github.com/harrisafoster"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn primary-btn"
+          >
+            View Engineering Schoolwork & Personal Projects
+          </a>
+        </div>
+      </div>
+      <div class="hero__profile-pic">
+        <img src="assets/images/profile.png" alt="Profile" />
+      </div>
+    </div>
+  </header>
+
+  <h2>Server Statistics</h2>
+  <p class="section-desc">
+    Telemetry from my Raspberry Pi 5 server that is running this web application.
+  </p>
+  <section id="telemetry" class="telemetry-bar">
+    <div class="telemetry-header">
+      <span class="pulse-indicator"></span>
+      <span class="telemetry-title"
+        >Live Host Infrastructure: <strong>Raspberry Pi 5 (ARM64)</strong></span
+      >
+      <span class="telemetry-stack">Rust / Axum Engine</span>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <span class="label">CPU Usage</span>
+        <span class="value">{{ telemetry().cpuUsage }}%</span>
+      </div>
+      <div class="metric-card">
+        <span class="label">Memory</span>
+        <span class="value">{{ telemetry().ramUsedMb }} / {{ telemetry().ramTotalMb }} MB</span>
+      </div>
+      <div class="metric-card">
+        <span class="label">CPU Temp</span>
+        <span class="value">
+          @if (telemetry().cpuTempC !== null) {
+            {{ telemetry().cpuTempC }}°C
+          } @else {
+            N/A
+          }
+        </span>
+      </div>
+      <div class="metric-card">
+        <span class="label">Uptime</span>
+        <span class="value">{{ telemetry().uptime }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="knapsack-showcase">
+    <header class="knapsack-showcase__header">
+      <p class="knapsack-showcase__eyebrow">Interactive benchmark</p>
+
+      <h2>Knapsack Algorithm Showdown</h2>
+
+      <p>
+        Run three standalone implementations of the same knapsack problem and compare their
+        execution results.
+      </p>
+
+      <a
+        href="https://github.com/harrisafoster/rust_knapsack"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn primary-btn"
+        >View Source Code</a
+      >
+    </header>
+
+    <div class="knapsack-grid">
+      @for (run of knapsackRuns(); track run.type) {
+        <article class="knapsack-card">
+          <header class="knapsack-card__header">
+            <h3>{{ run.label }}</h3>
+            <p>{{ run.description }}</p>
+          </header>
+
+          <div class="knapsack-card__content">
+            @switch (run.status) {
+              @case ('idle') {
+                <p class="knapsack-status knapsack-status--idle">Ready to run</p>
+              }
+
+              @case ('running') {
+                <p class="knapsack-status knapsack-status--running">Running...</p>
+              }
+
+              @case ('success') {
+                @if (run.result; as result) {
+                  <dl class="knapsack-metrics">
+                    <div>
+                      <dt>Duration</dt>
+                      <dd>{{ result.durationMs }} ms</dd>
+                    </div>
+
+                    <div>
+                      <dt>Exit code</dt>
+                      <dd>{{ result.exitCode }}</dd>
+                    </div>
+
+                    <div>
+                      <dt>Status</dt>
+                      <dd>Completed</dd>
+                    </div>
+                  </dl>
+
+                  @if (result.stdout) {
+                    <details class="knapsack-output">
+                      <summary>View output</summary>
+                      <pre>{{ result.stdout }}</pre>
+                    </details>
+                  }
+                }
+              }
+
+              @case ('error') {
+                <p class="knapsack-status knapsack-status--error">
+                  {{ run.error }}
+                </p>
+
+                @if (run.result?.stderr) {
+                  <details class="knapsack-output">
+                    <summary>View error output</summary>
+                    <pre>{{ run.result?.stderr }}</pre>
+                  </details>
+                }
+              }
+            }
+          </div>
+
+          <button
+            type="button"
+            class="knapsack-card__button"
+            [disabled]="run.status === 'running'"
+            (click)="runKnapsack(run.type)"
+          >
+            @if (run.status === 'running') {
+              Running...
+            } @else if (run.status === 'success') {
+              Run again
+            } @else {
+              Run {{ run.label }}
+            }
+          </button>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="projects" class="projects-section">
+    <h2>Featured Engineering Systems</h2>
+    <p class="section-desc">
+      Key architectural implementations across medical diagnostics, embedded Linux platforms, and
+      distributed systems.
+    </p>
+
+    <div class="projects-grid">
+      <article class="project-card">
+        <div class="card-header">
+          <span class="tech-pill">Angular</span>
+          <span class="tech-pill">ASP.NET Core</span>
+          <span class="tech-pill">LLM / RAG</span>
+          <span class="tech-pill">Docker</span>
+        </div>
+
+        <h3>Internal AI Assistant for Cybersecurity & Compliance</h3>
+
+        <p>
+          Developing an AI-powered assistant designed to support cybersecurity teams in
+          vulnerability assessment and product compliance analysis. Built the full-stack platform,
+          including the Angular user interface, ASP.NET backend, and containerized AI infrastructure
+          hosting a large language model on multi-GPU hardware. The platform enables authorized
+          users to ingest internal documentation, automatically generate vector embeddings, and
+          perform context-aware searches across company knowledge bases.
+        </p>
+
+        <div class="highlights">
+          <span>• Retrieval-Augmented Generation</span>
+          <span>• Multi-GPU LLM Hosting</span>
+          <span>• Vector Search</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="card-header">
+          <span class="tech-pill">Angular</span>
+          <span class="tech-pill">ASP.NET Core</span>
+          <span class="tech-pill">C#</span>
+          <span class="tech-pill">Ubuntu Linux Server Admin</span>
+        </div>
+
+        <h3>Next-Generation Laboratory Diagnostics Workstation</h3>
+
+        <p>
+          Full-stack development of a laboratory diagnostics platform used to manage analysis
+          orders, collect instrument results, and support technician validation workflows. The
+          application enables laboratories to review, rerun, reject, and troubleshoot analyses while
+          maintaining seamless communication with connected analyzers. In addition to application
+          development, I was responsible for Linux server administration and bare-metal deployments
+          of the platform.
+        </p>
+
+        <div class="highlights">
+          <span>• Analyzer Integration</span>
+          <span>• Laboratory Workflows</span>
+          <span>• Linux Administration</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="card-header">
+          <span class="tech-pill">Python / Django</span>
+          <span class="tech-pill">µPlot</span>
+          <span class="tech-pill">Vanilla JS</span>
+        </div>
+
+        <h3>Scientific Data Visualization & Validation Platform</h3>
+
+        <p>
+          Developed an internal application used by algorithm engineers and system integrators to
+          validate analytical instrument outputs. The platform imports raw machine exports, executes
+          calculation modules, and visualizes results through interactive scatter plots (40,000+
+          points), line charts, and histogram views for rapid analysis and troubleshooting.
+        </p>
+
+        <div class="highlights">
+          <span>• 40k+ Point Rendering</span>
+          <span>• Scientific Data Visualization</span>
+          <span>• Algorithm Validation</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="card-header">
+          <span class="tech-pill">Angular</span>
+          <span class="tech-pill">C#</span>
+          <span class="tech-pill">Embedded Linux / Yocto</span>
+        </div>
+
+        <h3>Embedded Diagnostics UI & Tooling Platform</h3>
+
+        <p>
+          Developed user interfaces for laboratory equipment running on Embedded Linux (Yocto)
+          through WPE WebKit and COG browsers. In addition to application development, created
+          Linux-based tooling and build processes to streamline development, including a WSL-powered
+          COG simulation environment that enabled near-target debugging on Windows workstations.
+          Also maintained deployment and packaging workflows for both test benches and production
+          hardware.
+        </p>
+
+        <div class="highlights">
+          <span>• Embedded Linux</span>
+          <span>• Target Environment Simulation</span>
+          <span>• Build & Deployment Tooling</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="card-header">
+          <span class="tech-pill">Rust</span>
+          <span class="tech-pill">ASP.NET</span>
+          <span class="tech-pill">Angular / TypeScript</span>
+          <span class="tech-pill">MongoDB</span>
+          <span class="tech-pill">Arch Linux Server Admin</span>
+        </div>
+
+        <h3>Clinical Data Platform & Infrastructure Tooling</h3>
+
+        <p>
+          Developed a centralized platform for managing clinical quality and compliance data, backed
+          by MongoDB and custom administrative tooling. Built Rust-based utilities for database
+          backups, integrity verification, and automated migrations. In addition to application
+          development, I manage the Linux infrastructure hosting the platform, including
+          containerized deployments, server administration, backup strategies, and operational
+          maintenance.
+        </p>
+
+        <div class="highlights">
+          <span>• Rust CLI Tooling</span>
+          <span>• MongoDB Operations</span>
+          <span>• Linux & Containerization</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="skills-section">
+    <h2>Technical Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <p>C#, TypeScript, Python, Rust, JavaScript, HTML5, CSS/SCSS</p>
+      </div>
+      <div class="skill-group">
+        <h4>Frameworks & Runtimes</h4>
+        <p>ASP.NET Core, Angular, Django, Axum, Node.js</p>
+      </div>
+      <div class="skill-group">
+        <h4>Infrastructure & Databases</h4>
+        <p>
+          Linux (Arch, Debian, RHEL), Docker, Kubernetes, Nginx, CI/CD Pipelines, PostgreSQL, MySQL,
+          MongoDB, SQLite
+        </p>
+      </div>
+    </div>
+  </section>
+</div>

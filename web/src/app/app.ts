@@ -1,20 +1,17 @@
-import { NgOptimizedImage } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
+  imports: [RouterOutlet],
   selector: 'app-root',
-  imports: [NgOptimizedImage],
-  templateUrl: './app.html',
   styleUrl: './app.scss',
+  templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('HarrisAFoster');
-  name = signal('Harris Anthony Foster');
-  profession = signal('Fullstack Developer');
-  profileImg = signal('assets/images/profile_pic.jpg');
+export class App implements OnInit {
+  private readonly titleService: Title = inject(Title);
 
-  public goToGithub(): void {
-    window.open('https://github.com/harrisafoster', '_blank');
+  public ngOnInit(): void {
+    this.titleService.setTitle("Harris Foster");
   }
 }
